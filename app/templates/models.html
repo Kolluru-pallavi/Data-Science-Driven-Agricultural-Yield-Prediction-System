@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Performance</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="page-header">
+      <nav class="nav">
+        <div class="logo">AgriVision</div>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/dashboard">Analytics</a>
+          <a href="/models">Models</a>
+        </div>
+      </nav>
+      <div class="page-hero">
+        <h1>Model Intelligence</h1>
+        <p>Accuracy, loss, and comparative performance across regression and LSTM models.</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="metric-grid">
+        <div class="metric-card">
+          <p>Best Model</p>
+          <h3 id="best-model">--</h3>
+        </div>
+        <div class="metric-card">
+          <p>R2 (Best)</p>
+          <h3 id="best-r2">--</h3>
+        </div>
+        <div class="metric-card">
+          <p>MAE (Best)</p>
+          <h3 id="best-mae">--</h3>
+        </div>
+        <div class="metric-card">
+          <p>Accuracy (Best)</p>
+          <h3 id="best-accuracy">--</h3>
+        </div>
+        <div class="metric-card">
+          <p>Target Accuracy (Best)</p>
+          <h3 id="best-accuracy-target">--</h3>
+        </div>
+      </div>
+
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h3>LSTM Training Loss</h3>
+          <span class="badge">Loss Curve</span>
+        </div>
+        <div id="chart-loss" class="chart"></div>
+      </div>
+
+      <div class="table-card">
+        <h3>Model Comparison</h3>
+        <table class="metric-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>R2</th>
+              <th>MAE</th>
+              <th>Accuracy %</th>
+              <th>Target %</th>
+            </tr>
+          </thead>
+          <tbody id="model-table"></tbody>
+        </table>
+      </div>
+
+      <div class="model-grid">
+        <div class="model-card">
+          <h4>Linear Regression</h4>
+          <p>Baseline model for linear relationships in yield drivers.</p>
+        </div>
+        <div class="model-card">
+          <h4>Decision Tree</h4>
+          <p>Captures non-linear splits across soil and weather features.</p>
+        </div>
+        <div class="model-card">
+          <h4>Random Forest</h4>
+          <p>Ensemble voting for stable, high-accuracy yield prediction.</p>
+        </div>
+        <div class="model-card">
+          <h4>LSTM</h4>
+          <p>Sequence model to learn seasonal weather patterns over time.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/js/models.js"></script>
+</body>
+</html>

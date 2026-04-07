@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Yield Intelligence</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <nav class="nav">
+        <div class="logo">AgriVision</div>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/dashboard">Analytics</a>
+          <a href="/models">Models</a>
+          <a href="#predict">Predict</a>
+          <a href="#insights">Insights</a>
+          <a href="#history">History</a>
+        </div>
+      </nav>
+      <div class="hero-content">
+        <div>
+          <p class="eyebrow">AI-powered precision farming</p>
+          <h1>Next-gen crop yield forecasting with soil + weather intelligence</h1>
+          <p class="subtext">Multi-model ML with Random Forest performance, LSTM weather trends, and soil clustering for smarter decisions.</p>
+          <div class="hero-stats">
+            <div>
+              <h2>{{ total_records }}</h2>
+              <span>Historical records</span>
+            </div>
+            <div>
+              <h2>4</h2>
+              <span>ML models compared</span>
+            </div>
+            <div>
+              <h2>3</h2>
+              <span>Data sources fused</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Model of choice</h3>
+          <p>Random Forest achieves the highest accuracy across soil + weather features.</p>
+          <button id="train-btn" class="primary">Evaluate Models</button>
+          <div id="train-result" class="train-result"></div>
+        </div>
+      </div>
+    </header>
+
+    <section id="predict" class="panel">
+      <div class="panel-header">
+        <h2>Yield Prediction Console</h2>
+        <p>Enter soil and weather conditions to generate yield forecasts.</p>
+      </div>
+      <form id="predict-form" class="grid-form">
+        <div class="form-group">
+          <label>Crop Type</label>
+          <select name="crop_type">
+            <option value="Rice">Rice</option>
+            <option value="Wheat">Wheat</option>
+            <option value="Maize">Maize</option>
+            <option value="Sugarcane">Sugarcane</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Soil pH</label>
+          <input type="number" step="0.1" name="ph" value="6.5" required />
+        </div>
+        <div class="form-group">
+          <label>Nitrogen (kg/ha)</label>
+          <input type="number" step="1" name="nitrogen" value="80" required />
+        </div>
+        <div class="form-group">
+          <label>Phosphorus (kg/ha)</label>
+          <input type="number" step="1" name="phosphorus" value="40" required />
+        </div>
+        <div class="form-group">
+          <label>Potassium (kg/ha)</label>
+          <input type="number" step="1" name="potassium" value="50" required />
+        </div>
+        <div class="form-group">
+          <label>Moisture (%)</label>
+          <input type="number" step="0.1" name="moisture" value="28" required />
+        </div>
+        <div class="form-group">
+          <label>Rainfall (mm)</label>
+          <input type="number" step="1" name="rainfall" value="120" required />
+        </div>
+        <div class="form-group">
+          <label>Temperature (°C)</label>
+          <input type="number" step="0.1" name="temperature" value="27" required />
+        </div>
+        <div class="form-group">
+          <label>Humidity (%)</label>
+          <input type="number" step="1" name="humidity" value="72" required />
+        </div>
+        <button class="primary" type="submit">Predict Yield</button>
+      </form>
+
+      <div class="result-card" id="result-card">
+        <div>
+          <p>Predicted Yield</p>
+          <h3 id="predicted-yield">--</h3>
+          <span class="unit">tons/ha</span>
+        </div>
+        <div class="insight">
+          <h4>Actionable insight</h4>
+          <p id="insight-text">Submit the form to receive tailored recommendations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="insights" class="panel dark">
+      <div class="panel-header">
+        <h2>Why this system performs</h2>
+        <p>Stacked data sources, soil clustering, and time-aware modeling.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>Soil clustering</h3>
+          <p>K-Means groups fields by nutrient profiles to stabilize predictions.</p>
+        </div>
+        <div class="feature">
+          <h3>Random Forest accuracy</h3>
+          <p>Ensemble modeling handles non-linear interactions between soil and climate.</p>
+        </div>
+        <div class="feature">
+          <h3>LSTM weather memory</h3>
+          <p>Time series sequences capture seasonal patterns for future forecasting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="panel-header">
+        <h2>Recent Predictions</h2>
+        <p>Track the last ten model outputs and timestamps.</p>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

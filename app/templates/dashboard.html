@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics Dashboard</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="page-header">
+      <nav class="nav">
+        <div class="logo">AgriVision</div>
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/dashboard">Analytics</a>
+          <a href="/models">Models</a>
+        </div>
+      </nav>
+      <div class="page-hero">
+        <h1>Analytics Dashboard</h1>
+        <p>10 visualization techniques across crop, soil, and weather intelligence.</p>
+        <div class="filter-row">
+          <label for="model-select">Model view</label>
+          <select id="model-select">
+            <option value="actual">Actual Yield</option>
+            <option value="random_forest">Random Forest</option>
+            <option value="decision_tree">Decision Tree</option>
+            <option value="linear_regression">Linear Regression</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="dashboard-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Avg Yield by Crop (Bar)</h3>
+            <span class="badge">Bar</span>
+          </div>
+          <div id="chart-yield-crop" class="chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Yield Trend by Year (Line)</h3>
+            <span class="badge">Line</span>
+          </div>
+          <div id="chart-yield-year" class="chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Rainfall vs Yield (Scatter)</h3>
+            <span class="badge">Scatter</span>
+          </div>
+          <div id="chart-rainfall-scatter" class="chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Soil pH Distribution (Histogram)</h3>
+            <span class="badge">Histogram</span>
+          </div>
+          <div id="chart-ph-hist" class="chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Soil Cluster Share (Donut)</h3>
+            <span class="badge">Donut</span>
+          </div>
+          <div id="chart-cluster-donut" class="chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Feature Correlation (Heatmap)</h3>
+            <span class="badge">Heatmap</span>
+          </div>
+          <div id="chart-heatmap" class="chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Yield Spread by Crop (Box Plot)</h3>
+            <span class="badge">Box</span>
+          </div>
+          <div id="chart-boxplot" class="chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Moisture vs Yield (Bubble)</h3>
+            <span class="badge">Bubble</span>
+          </div>
+          <div id="chart-bubble" class="chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Rainfall Trend (Area)</h3>
+            <span class="badge">Area</span>
+          </div>
+          <div id="chart-rainfall-area" class="chart"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Average Soil Profile (Radar)</h3>
+            <span class="badge">Radar</span>
+          </div>
+          <div id="chart-radar" class="chart"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
